@@ -1,0 +1,26 @@
+[
+  {
+    "id": "a7ccd17d-6fb1-4ccf-8292-781aba1d0998",
+    "username": "sundari",
+    "age": 23,
+    "email": "sundari@gmail.com",
+    "password": "12345",
+    "gender": "female"
+  },
+  {
+    "id": "d5357c2e-2f2d-4ef4-9886-6ed578f57085",
+    "username": "leela",
+    "age": 23,
+    "email": "leela@gmail.com",
+    "password": "123456",
+    "gender": "female"
+  },
+  {
+    "id": "8ac1b183-7b3e-4ad0-ad1a-f8c7cca4404b",
+    "username": "mala",
+    "age": 23,
+    "email": "mala@gmail.com",
+    "password": "123456",
+    "gender": "female"
+  }
+]
