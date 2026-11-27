@@ -31,7 +31,7 @@ const register_controller = (req, res) => {
       return res.status(500).json({ message: "Failed to register" });
     }
 
-    res.status(201).json({ message: "register successfully" });
+    res.status(201).json({ message: "Register successfully" });
   } catch (error) {
     res.status(500).json({ message: "internal server error", error });
   }

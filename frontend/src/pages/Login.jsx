@@ -1,7 +1,8 @@
 
 import axios from "axios";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
 import { toast } from "react-toastify";
 
 const Login = () => {
@@ -9,6 +10,7 @@ const Login = () => {
         email:"",
         password:""
     })
+    const navigate=useNavigate()
 
     const handleInput=(e)=>{
         const {name,value}=e.target 
@@ -18,10 +20,12 @@ const Login = () => {
     const handleForm=async(e)=>{
         e.preventDefault()
         try {
-            const {data}= await axios.post("http://localhost:8090/login",formData)
+            const {data}= await axios.post("http://localhost:8090/v1/login",formData)
             toast.success(data.message,{position:"top-center"})
+            navigate("/dashboard")
         } catch (error) {
-            toast.error(error.message,{position:"top-center"})
+            console.log(error.response.data.message);
+            toast.error(error.response.data.message,{position:"top-center"})
         }
     }
     
@@ -424,10 +428,10 @@ const Login = () => {
 
       <p className="text-center text-sm text-slate-500 mt-8">
         Don't have an account?{" "}
-        <a href="#" className="text-blue-600 font-semibold
+        <Link to={"/register"} className="text-blue-600 font-semibold
           hover:text-blue-700">
           Create an account
-        </a>
+        </Link>
       </p>
 
       <p className="text-center text-xs text-slate-400 mt-12">

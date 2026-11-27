@@ -4,6 +4,9 @@ const publicRoute = require("./routes/public.routes")
 
 const app=express()
 app.use(express.json())
+app.use(cors({
+    origin:"http://localhost:5173"
+}))
 
 app.get("/health",(req,res)=>{
     res.status(200).json({message:"Server health is good."})

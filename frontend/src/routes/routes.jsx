@@ -1,6 +1,8 @@
 import {createBrowserRouter} from "react-router-dom"
 import Home from "../pages/Home"
 import Login from "../pages/Login"
+import Register from "../pages/Register"
+import Dashboard from "../components/dashboard/Dashboard"
 
  export const routes=createBrowserRouter([
     {
@@ -10,5 +12,13 @@ import Login from "../pages/Login"
     {
         path:"/login",
         element:<Login/>
+    },
+    {
+        path:"/register",
+        element:<Register/>
+    },
+    {
+        path:"/dashboard",
+        element:<Dashboard/>
     }
 ])
