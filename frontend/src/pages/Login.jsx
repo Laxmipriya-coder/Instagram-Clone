@@ -21,7 +21,10 @@ const Login = () => {
         e.preventDefault()
         try {
             const {data}= await axios.post("http://localhost:8090/v1/login",formData)
+
+            localStorage.setItem("JWT_TOKEN",JSON.stringify(data.token))
             toast.success(data.message,{position:"top-center"})
+
             navigate("/dashboard")
         } catch (error) {
             console.log(error.response.data.message);

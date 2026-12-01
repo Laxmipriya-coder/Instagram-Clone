@@ -24,11 +24,21 @@
     "gender": "female"
   },
   {
-    "id": "fe888a8f-86fb-45d4-ba03-6f1a7de4425d",
+    "id": "be154009-32a4-4804-997a-78143b06d093",
     "username": "student",
-    "age": "22",
-    "email": "sutudent@gmail.com",
+    "age": "23",
+    "email": "student@gmail.com",
     "password": "12345",
-    "gender": "male"
+    "gender": "female",
+    "profile_url": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
+  },
+  {
+    "id": "f6bca67c-8606-4a56-9109-f9e138458e88",
+    "username": "Admin",
+    "age": "33",
+    "email": "admin@gmail.com",
+    "password": "12345",
+    "gender": "male",
+    "profile_url": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
   }
 ]

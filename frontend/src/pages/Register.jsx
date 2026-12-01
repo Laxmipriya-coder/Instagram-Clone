@@ -10,6 +10,7 @@ const Register = () => {
     email: "",
     gender: "",
     password: "",
+    profile_url:""
   });
 
   const navigate=useNavigate()
@@ -32,6 +33,7 @@ const Register = () => {
         email: "",
         gender: "",
         password: "",
+        profile_url:""
       });
       toast.success(data.message, { position: "top-center" });
       navigate("/login")
@@ -358,7 +360,7 @@ const Register = () => {
                 className="block text-sm font-semibold
             text-slate-700 mb-2"
               >
-                Username
+                Username <span className="text-red-500">*</span>
               </label>
 
               <input
@@ -383,7 +385,7 @@ const Register = () => {
                   className="block text-sm font-semibold
               text-slate-700 mb-2"
                 >
-                  Age
+                  Age <span className="text-red-500">*</span>
                 </label>
 
                 <input
@@ -406,7 +408,7 @@ const Register = () => {
                   className="block text-sm font-semibold
               text-slate-700 mb-2"
                 >
-                  Gender
+                  Gender <span className="text-red-500">*</span>
                 </label>
 
                 <select
@@ -436,7 +438,7 @@ const Register = () => {
                 className="block text-sm font-semibold
             text-slate-700 mb-2"
               >
-                Email address
+                Email address <span className="text-red-500">*</span>
               </label>
 
               <input
@@ -460,7 +462,7 @@ const Register = () => {
                 className="block text-sm font-semibold
             text-slate-700 mb-2"
               >
-                Password
+                Password <span className="text-red-500">*</span>
               </label>
 
               <input
@@ -480,6 +482,30 @@ const Register = () => {
               <p className="text-xs text-slate-400 mt-2">
                 Use at least 8 characters for better security.
               </p>
+            </div>
+
+            {/* Profile_url  */}
+            <div>
+              <label
+                className="block text-sm font-semibold
+            text-slate-700 mb-2"
+              >
+                Profile URL <span className="font-light text-slate-400">(optional)</span>
+              </label>
+
+              <input
+                type="url"
+                name="profile_url"
+                value={formData.profile_url}
+                onChange={handleInput}
+                placeholder="upload a profile img url"
+                className="w-full px-4 py-3.5 rounded-xl
+              border border-slate-200 bg-white
+              text-slate-900 text-sm outline-none
+              transition placeholder:text-slate-400
+              focus:border-purple-500 focus:ring-4
+              focus:ring-purple-500/10"
+              />
             </div>
 
             {/* Terms and Conditions */}

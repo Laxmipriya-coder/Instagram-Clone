@@ -2,10 +2,13 @@ const fs = require("fs");
 const crypto = require("crypto");
 const { findAllData, insertData, findByEmail } = require("../utils/utils");
 const userpath = "./db/users.json";
+const JWT=require("jsonwebtoken")
+
+const JWT_SECRET="nv854y854y0m5nhym8n0hyn0yh5ny08hyn"
 
 const register_controller = (req, res) => {
   try {
-    const { username, age, email, password, gender } = req.body;
+    const { username, age, email, password, gender ,profile_url} = req.body;
 
     if (!username || !age || !email || !password || !gender) {
       return res.status(400).json({ message: "insufficent data" });
@@ -24,6 +27,7 @@ const register_controller = (req, res) => {
       email,
       password,
       gender,
+      profile_url: profile_url || "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
     };
 
     const result = insertData(userpath, newUser);
@@ -49,11 +53,32 @@ const login_controller=(req, res)=>{
     if(!currentUser) return res.status(404).json({message:"Email is not register"})
     if(currentUser.password!==password) return res.status(400).json({message:"password is incorrect"})
     
-      res.status(200).json({message:"Login successfully"})
+    const token = JWT.sign({userid:currentUser.id},JWT_SECRET,{expiresIn:60})
+    
+      res.status(200).json({message:"Login successfully",token})
     
   } catch (error) {
     res.status(500).json({message:"Internal server error"})
   }
 }
 
-module.exports = { register_controller ,login_controller};
+const token_verify_controller=(req,res)=>{
+  try {
+    const token=req.headers.authorization.split(" ")[1]
+   JWT.verify(token,JWT_SECRET,(err,decoded)=>{
+    if(err){
+         if(err.name==="TokenExpiredError")return res.status(401).json({message:"your token is expired",status:false})
+          if(err.name==="JsonWebTokenError") return res.status(401).json({message:"Malware token",status:false})
+    }
+    console.log(decoded);
+     res.status(200).json({message:"token received",status:true})
+   })
+  
+ 
+  } catch (error) {
+    res.status(500).json({message:"Internal server error"})
+  }
+
+}
+
+module.exports = { register_controller ,login_controller,token_verify_controller};
