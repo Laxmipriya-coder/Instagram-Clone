@@ -3,10 +3,12 @@ const crypto = require("crypto");
 const { findAllData, insertData, findByEmail } = require("../utils/utils");
 const userpath = "./db/users.json";
 const JWT=require("jsonwebtoken")
+const bcrypt=require("bcrypt")
+const SALT_ROUNDS=10
 
 const JWT_SECRET="nv854y854y0m5nhym8n0hyn0yh5ny08hyn"
 
-const register_controller = (req, res) => {
+const register_controller = async(req, res) => {
   try {
     const { username, age, email, password, gender ,profile_url} = req.body;
 
@@ -20,12 +22,15 @@ const register_controller = (req, res) => {
       return res.status(409).json({ message: "Email is already register." });
     }
 
+    const hashedPassword=await bcrypt.hash(password,SALT_ROUNDS)
+    console.log(hashedPassword);
+
     const newUser = {
       id: crypto.randomUUID(),
       username,
       age,
       email,
-      password,
+      password:hashedPassword,
       gender,
       profile_url: profile_url || "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
     };
@@ -42,7 +47,7 @@ const register_controller = (req, res) => {
 };
 
 
-const login_controller=(req, res)=>{
+const login_controller=async(req, res)=>{
   try {
     const {email,password}=req.body
     if(!email || !password){
@@ -51,9 +56,11 @@ const login_controller=(req, res)=>{
     const currentUser=findByEmail(email);
 
     if(!currentUser) return res.status(404).json({message:"Email is not register"})
-    if(currentUser.password!==password) return res.status(400).json({message:"password is incorrect"})
     
-    const token = JWT.sign({userid:currentUser.id},JWT_SECRET,{expiresIn:60})
+      const isMatch= await bcrypt.compare(password,currentUser.password)
+    if(!isMatch) return res.status(400).json({message:"password is incorrect"})
+    
+    const token = JWT.sign({userid:currentUser.id},JWT_SECRET,{expiresIn:30})
     
       res.status(200).json({message:"Login successfully",token})
     

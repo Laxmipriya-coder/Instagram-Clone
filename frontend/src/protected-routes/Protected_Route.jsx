@@ -1,35 +1,46 @@
-import React from 'react'
-import axios from "axios"
-import { data, Navigate } from 'react-router-dom'
-import { useState } from 'react'
-import { useEffect } from 'react'
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { Navigate } from "react-router-dom";
+import Loading from "../loading/Loading";
 
-const Protected_Route = ({children}) => {
+const ProtectedRoute = ({ children }) => {
+  const [permission, setPermission] = useState(null);
 
-    let token=JSON.parse(localStorage.getItem("JWT_TOKEN"))
-    const [permission,setPermission]=useState(false)
+  useEffect(() => {
+    const controller = new AbortController();
+    const token = JSON.parse(localStorage.getItem("JWT_TOKEN"))
 
-    const verifyToken=async () => {
-        try {
-            const {data}=await axios.get("http://localhost:8090/v1/verify",{
-                headers:{
-                    Authorization:`Bearer ${token}`
-                }
-            })
-            console.log(data);
-            setPermission(data.status)
-        } catch (error) {
-            setPermission(data.status)
-        }
+    if (!token) {
+      setPermission(false);
+      return () => controller.abort();
     }
 
-    useEffect(()=>{
-        verifyToken()
-    },[permission])
+    const verifyToken = async () => {
+      try {
+        const { data } = await axios.get(`http://localhost:8090/v1/verify`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          signal: controller.signal,
+        });
+        setPermission(Boolean(data?.status));
+      } catch (error) {
+        if (!axios.isCancel(error)) {
+          setPermission(false);
+        }
+      }
+    };
 
-   return permission ? children : <Navigate to={"/"}/>
-}
+    verifyToken();
 
-export default Protected_Route
+    return () => controller.abort();
+  }, []);
 
+  if (permission === null) {
+    return <Loading />;
+  }
 
+  return permission ? children : <Navigate to="/" replace />;
+};
+
+export default ProtectedRoute;

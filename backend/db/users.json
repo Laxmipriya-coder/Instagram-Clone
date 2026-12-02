@@ -1,44 +1,11 @@
 [
   {
-    "id": "d5357c2e-2f2d-4ef4-9886-6ed578f57085",
-    "username": "leela",
-    "age": 23,
-    "email": "leela@gmail.com",
-    "password": "123456",
-    "gender": "female"
-  },
-  {
-    "id": "8ac1b183-7b3e-4ad0-ad1a-f8c7cca4404b",
-    "username": "mala",
-    "age": 23,
-    "email": "mala@gmail.com",
-    "password": "123456",
-    "gender": "female"
-  },
-  {
-    "id": "91020658-0bd3-4fe1-ac9d-e26c4943553b",
+    "id": "cee607d3-f637-4dda-a761-4f2105e86fd4",
     "username": "sundari",
     "age": "23",
     "email": "sundari123@gmail.com",
-    "password": "123456",
-    "gender": "female"
-  },
-  {
-    "id": "be154009-32a4-4804-997a-78143b06d093",
-    "username": "student",
-    "age": "23",
-    "email": "student@gmail.com",
-    "password": "12345",
+    "password": "$2b$10$vCjzyhjAGNLwhyMJHvGuUeyKrmyq1jlVBf4WpHJV.jIRzAMdWx6NG",
     "gender": "female",
-    "profile_url": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
-  },
-  {
-    "id": "f6bca67c-8606-4a56-9109-f9e138458e88",
-    "username": "Admin",
-    "age": "33",
-    "email": "admin@gmail.com",
-    "password": "12345",
-    "gender": "male",
     "profile_url": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
   }
 ]
