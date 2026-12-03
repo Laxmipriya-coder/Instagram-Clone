@@ -1,6 +1,8 @@
 const express=require("express")
 const cors=require("cors")
 const publicRoute = require("./routes/public.routes")
+const usersRoute = require("./routes/usersRoute.routes")
+const authentication = require("./middlewares/authentication")
 
 const app=express()
 app.use(express.json())
@@ -16,7 +18,7 @@ app.get("/health",(req,res)=>{
 
 app.use("/v1",publicRoute)
 
-
+app.use("/posts",authentication,usersRoute)
 
 app.listen(8090,()=>{
     console.log("server is running");

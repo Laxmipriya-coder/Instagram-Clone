@@ -60,7 +60,7 @@ const login_controller=async(req, res)=>{
       const isMatch= await bcrypt.compare(password,currentUser.password)
     if(!isMatch) return res.status(400).json({message:"password is incorrect"})
     
-    const token = JWT.sign({userid:currentUser.id},JWT_SECRET,{expiresIn:30})
+    const token = JWT.sign({userid:currentUser.id},JWT_SECRET,{expiresIn:60})
     
       res.status(200).json({message:"Login successfully",token})
     

@@ -26,5 +26,12 @@ const findByEmail=(email)=>{
     if(!currentUser) return null;
     return currentUser;
 }
-module.exports={findAllData,insertData,findByEmail}
+
+const findByID=(id)=>{
+    const allusers=findAllData("./db/users.json")
+    const currentUser=allusers.find((user)=>user.id===id)
+    if(!currentUser) return null;
+    return currentUser;
+}
+module.exports={findAllData,insertData,findByEmail,findByID}
 
