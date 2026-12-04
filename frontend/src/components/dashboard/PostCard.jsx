@@ -2,6 +2,7 @@ import { Bookmark, Heart, MessageCircle, MoreHorizontal, Send } from 'lucide-rea
 import React from 'react'
 
 const PostCard = ({ post }) => {
+  console.log(post);
   return (
     <article className="bg-white rounded-2xl border border-slate-100
       mb-6 overflow-hidden">
@@ -11,7 +12,7 @@ const PostCard = ({ post }) => {
 
         <div className="flex items-center gap-3">
           <img
-            src={post.avatar}
+            src={post.user_profile}
             alt={post.name}
             className="w-11 h-11 rounded-full object-cover"
           />
@@ -36,7 +37,7 @@ const PostCard = ({ post }) => {
         <img
           src={post.image}
           alt="Post"
-          className="w-full aspect-square object-cover"
+          className="w-full aspect-square object-contain"
         />
       </div>
 

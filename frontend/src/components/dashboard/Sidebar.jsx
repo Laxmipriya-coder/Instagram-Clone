@@ -1,16 +1,16 @@
 import { Settings,Home,Search,Compass,MessageCircle,Heart ,PlusSquare,User} from 'lucide-react';
 import React from 'react'
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const Sidebar = () => {
     const navItems = [
-    { icon: Home, label: "Home", active: true },
-    { icon: Search, label: "Search" },
-    { icon: Compass, label: "Explore" },
-    { icon: MessageCircle, label: "Messages" },
-    { icon: Heart, label: "Notifications" },
-    { icon: PlusSquare, label: "Create Post" },
-    { icon: User, label: "Profile" },
+    { icon: Home, label: "Home",  link:"/dashboard"},
+    { icon: Search, label: "Search" ,link:"/dashboard/search"},
+    { icon: Compass, label: "Explore" ,link:"/dashboard/explore"},
+    { icon: MessageCircle, label: "Messages" ,link:"/dashboard/message"},
+    { icon: Heart, label: "Notifications" ,link:"/dashboard/notification"},
+    { icon: PlusSquare, label: "Create Post",link:"/dashboard/createpost" },
+    { icon: User, label: "Profile",link:"/dashboard/profile" },
   ];
   return (
     <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-64
@@ -22,7 +22,8 @@ const Sidebar = () => {
 
       <nav className="space-y-3">
         {navItems.map((item) => (
-          <button
+          <NavLink
+          to={item.link}
             key={item.label}
             className={`w-full flex items-center gap-4 px-4 py-3.5
               rounded-xl text-sm font-medium transition
@@ -32,7 +33,7 @@ const Sidebar = () => {
           >
             <item.icon size={21} />
             {item.label}
-          </button>
+          </NavLink>
         ))}
       </nav>
 

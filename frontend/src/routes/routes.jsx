@@ -4,6 +4,8 @@ import Login from "../pages/Login"
 import Register from "../pages/Register"
 import Dashboard from "../components/dashboard/Dashboard"
 import Protected_Route from "../protected-routes/Protected_Route"
+import DashBoardHome from "../components/dashboard/dashboardHome/DashBoardHome"
+import CreatePost from "../components/dashboard/createPost/CreatePost"
 
  export const routes=createBrowserRouter([
     {
@@ -22,6 +24,16 @@ import Protected_Route from "../protected-routes/Protected_Route"
         path:"/dashboard",
         element:<Protected_Route>
             <Dashboard/>
-        </Protected_Route>
+        </Protected_Route>,
+        children:[
+            {
+                path:"/dashboard",
+                element:<DashBoardHome/>
+            },
+            {
+                path:"/dashboard/createpost",
+                element:<CreatePost/>
+            }
+        ]
     }
 ])

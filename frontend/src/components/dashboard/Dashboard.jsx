@@ -3,48 +3,53 @@ import React from 'react'
 import RightSidebar from './RightSidebar'
 import PostCard from './PostCard'
 import Stories from './Stories'
-import { Link } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 import Sidebar from './Sidebar'
+import { useState } from 'react'
+import axios from "axios"
+import { useEffect } from 'react'
 
 const Dashboard = () => {
-    const posts = [
-  {
-    id: 1,
-    name: "Rahul Sharma",
-    username: "rahul_travels",
-    avatar: "https://i.pravatar.cc/150?img=11",
-    location: "Goa, India",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900",
-    likes: "2,450",
-    time: "2 hours ago",
-    caption: "Life is better when you're near the ocean. 🌊☀️",
-    comments: "View all 128 comments",
-  },
-  {
-    id: 2,
-    name: "Priya Patel",
-    username: "priya_creates",
-    avatar: "https://i.pravatar.cc/150?img=47",
-    location: "Bangalore, India",
-    image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900",
-    likes: "1,890",
-    time: "4 hours ago",
-    caption: "Finding beauty in the little things. 🌸✨",
-    comments: "View all 86 comments",
-  },
-  {
-    id: 3,
-    name: "Arjun Kumar",
-    username: "arjun_lifestyle",
-    avatar: "https://i.pravatar.cc/150?img=13",
-    location: "Manali, India",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900",
-    likes: "3,210",
-    time: "6 hours ago",
-    caption: "Mountains are calling and I must go! 🏔️❤️",
-    comments: "View all 204 comments",
-  },
-];
+ 
+//     const posts = [
+//   {
+//     id: 1,
+//     name: "Rahul Sharma",
+//     username: "rahul_travels",
+//     avatar: "https://i.pravatar.cc/150?img=11",
+//     location: "Goa, India",
+//     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900",
+//     likes: "2,450",
+//     time: "2 hours ago",
+//     caption: "Life is better when you're near the ocean. 🌊☀️",
+//     comments: "View all 128 comments",
+//   },
+//   {
+//     id: 2,
+//     name: "Priya Patel",
+//     username: "priya_creates",
+//     avatar: "https://i.pravatar.cc/150?img=47",
+//     location: "Bangalore, India",
+//     image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900",
+//     likes: "1,890",
+//     time: "4 hours ago",
+//     caption: "Finding beauty in the little things. 🌸✨",
+//     comments: "View all 86 comments",
+//   },
+//   {
+//     id: 3,
+//     name: "Arjun Kumar",
+//     username: "arjun_lifestyle",
+//     avatar: "https://i.pravatar.cc/150?img=13",
+//     location: "Manali, India",
+//     image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900",
+//     likes: "3,210",
+//     time: "6 hours ago",
+//     caption: "Mountains are calling and I must go! 🏔️❤️",
+//     comments: "View all 204 comments",
+//   },
+// ];
+
 
 
 
@@ -103,56 +108,7 @@ const Dashboard = () => {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="lg:ml-64 px-4 sm:px-6 lg:px-8 py-8">
-
-        <div className="max-w-[1250px] mx-auto flex gap-8 ">
-
-          {/* Feed */}
-          <section className="w-full max-w-[820px] mx-auto xl:mx-0 ">
-
-            {/* Welcome */}
-            <div className="mb-7">
-              <h1 className="text-2xl font-bold text-slate-900">
-                Welcome to TimePass 👋
-              </h1>
-
-              <p className="text-sm text-slate-500 mt-1">
-                See what's happening in your community today.
-              </p>
-            </div>
-
-            {/* Stories */}
-            <Stories />
-
-            {/* Feed Header */}
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-slate-800">
-                Your Feed
-              </h2>
-
-              <button className="text-sm font-semibold text-purple-600">
-                For you ▼
-              </button>
-            </div>
-
-            {/* Posts */}
-            {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
-            ))}
-
-            <div className="text-center py-8">
-              <p className="text-sm text-slate-400">
-                You're all caught up! 💜
-              </p>
-            </div>
-          </section>
-
-          {/* Right Sidebar */}
-          <RightSidebar />
-
-        </div>
-      </main>
+      <Outlet/>
 
       {/* Mobile Bottom Navigation */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30
