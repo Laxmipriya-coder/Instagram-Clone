@@ -6,11 +6,12 @@ import Dashboard from "../components/dashboard/Dashboard"
 import Protected_Route from "../protected-routes/Protected_Route"
 import DashBoardHome from "../components/dashboard/dashboardHome/DashBoardHome"
 import CreatePost from "../components/dashboard/createPost/CreatePost"
+import AuthRoute from "../authroute/AuthRoute"
 
  export const routes=createBrowserRouter([
     {
         path:"/",
-        element:<Home/>
+        element:<AuthRoute><Home/></AuthRoute>
     },
     {
         path:"/login",

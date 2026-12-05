@@ -33,5 +33,38 @@ const findByID=(id)=>{
     if(!currentUser) return null;
     return currentUser;
 }
-module.exports={findAllData,insertData,findByEmail,findByID}
+
+const findByPostId=(id)=>{
+    const allposts=findAllData("./db/post.json")
+    const currentPost=allposts.find((post)=>post.id===id)
+    if(!currentPost) return null;
+    return currentPost;
+}
+
+const updatePostById=(id,newPost)=>{
+       try {
+         const allposts=findAllData("./db/post.json")
+        const index=allposts.findIndex((post)=>post.id===id)
+        allposts.splice(index,1,newPost)
+        fs.writeFileSync("./db/post.json",JSON.stringify(allposts,null,2))
+        return true
+       } catch (error) {
+        console.log(error);
+        return false;
+       }
+}
+
+const findByIdDelete=(id)=>{
+    try {
+        const allposts=findAllData("./db/post.json")
+        const index=allposts.findIndex((post)=>post.id===id)
+        allposts.splice(index,1)
+        fs.writeFileSync("./db/post.json",JSON.stringify(allposts,null,2))
+        return true;
+    } catch (error) {
+        console.log(error);
+        return false
+    }
+}
+module.exports={findAllData,insertData,findByEmail,findByID,findByPostId,updatePostById,findByIdDelete}
 

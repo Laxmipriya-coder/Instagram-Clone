@@ -1,4 +1,4 @@
-const { findByID, insertData, findAllData } = require("../utils/utils");
+const { findByID, insertData, findAllData, findByPostId, updatePostById, findByIdDelete } = require("../utils/utils");
 const crypto=require("crypto")
 const createpost=async (req,res) => {
     try {
@@ -40,4 +40,52 @@ const fetchAllPost=async (req,res) => {
     }
 }
 
-module.exports={createpost,fetchAllPost}
+
+const updatePost=async (req,res) => {
+try {
+        const userID=req.userID
+    const {id}=req.params
+    const {title,location,image,caption}=req.body
+
+    const currentPost=findByPostId(id);
+    if(!currentPost) return res.status(404).json({message:"Unable to find post"});
+
+    if(currentPost.userID !==userID) return res.status(401).json({message:"You are not allowed to edit"})
+    
+        const updatePost={
+            ...currentPost,
+            title,
+            location,
+            image,
+            caption
+        }
+        const result=updatePostById(id,updatePost)
+        if(!result) return res.status(400).json({message:"Failed to update post"})
+    
+    res.status(201).json({message:"post updated Successfully",updatePost})
+} catch (error) {
+    res.status(500).json({message:"Internal server Error"})
+}
+
+}
+
+const deletePost=async (req,res) => {
+    try {
+        const userID=req.userID
+        const {id}=req.params
+
+        const currentPost=findByPostId(id)
+        if(!currentPost) return res.status(404).json({message:"Unable to find the post"})
+        
+        if(currentPost.userID!==userID) return res.status(401).json({message:"you are not allowed to delete."})
+
+        const result=findByIdDelete(id)
+        if(!result)return res.status(400).json({message:"Failed to delete"})
+        
+        res.status(200).json({message:"Post Deleted successfully"})
+    } catch (error) {
+         res.status(500).json({message:"Internal server Error"})
+    }
+}
+
+module.exports={createpost,fetchAllPost,updatePost,deletePost}
