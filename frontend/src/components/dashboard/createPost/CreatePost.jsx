@@ -145,7 +145,7 @@ const CreatePost = () => {
               {/* Submit */}
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition"
+                className="w-full bg-linear-to-r from-purple-600 via-pink-500 to-orange-400 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition"
               >
                 Share Post
               </button>
@@ -161,7 +161,7 @@ const CreatePost = () => {
               {/* Preview Header */}
               <div className="flex items-center gap-3 p-4">
 
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 p-[2px]">
+                <div className="w-10 h-10 rounded-full bg-linear-to-tr from-yellow-400 via-pink-500 to-purple-600 p-0.5">
                   <div className="w-full h-full bg-white rounded-full flex items-center justify-center font-bold text-sm">
                     U
                   </div>

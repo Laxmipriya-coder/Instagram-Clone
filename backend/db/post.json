@@ -13,5 +13,79 @@
     "userID": "cee607d3-f637-4dda-a761-4f2105e86fd4",
     "username": "sundari",
     "user_profile": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
+  },
+  {
+    "id": "abfd2522-2fbe-4322-a053-2f30ad6c123f",
+    "title": "Chicken Biriyani",
+    "location": "Bangalore, Karnataka",
+    "image": "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg",
+    "caption": [
+      "#biriyani",
+      "#foodiegirl",
+      "#goodfoodgoodmood",
+      "#yummy"
+    ],
+    "userID": "cee607d3-f637-4dda-a761-4f2105e86fd4",
+    "username": "sundari",
+    "user_profile": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
+  },
+  {
+    "id": "1197fc82-b6cd-4968-85cc-c45a58f8567e",
+    "title": "Comfort Food🥳🤩",
+    "location": "BBSR, Odisha",
+    "image": "https://i.redd.it/qbiixxuz878a1.png",
+    "caption": [
+      "#comfortfood",
+      "#chickencurry",
+      "#salad"
+    ],
+    "userID": "cee607d3-f637-4dda-a761-4f2105e86fd4",
+    "username": "sundari",
+    "user_profile": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
+  },
+  {
+    "id": "505fdaf4-3099-4417-9b2a-5f753d143023",
+    "title": "Food Time",
+    "location": "BBSR, India",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FlzM4GyGrZAno3VLbOSp376E8Cg0zYqCsnmKhVBkEA&s=10",
+    "caption": [
+      "#foodie",
+      "#lunch",
+      "#biriyani",
+      "#foodlove"
+    ],
+    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
+    "username": "Laxmi",
+    "user_profile": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
+  },
+  {
+    "id": "f3ebe496-42fa-45f8-b00c-6859429af0e7",
+    "title": "Travel Memories",
+    "location": "Goa, India",
+    "image": "https://cdn.pixabay.com/photo/2019/05/10/15/48/goa-4193784_1280.jpg",
+    "caption": [
+      "#Goa",
+      "#Beach",
+      "#friends",
+      "#Exploring"
+    ],
+    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
+    "username": "Laxmi",
+    "user_profile": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
+  },
+  {
+    "id": "da048a16-461e-4921-95b5-4231e89793f8",
+    "title": "Just a picture, but a whole feeling💗(❁´◡`❁)💗",
+    "location": "Goa, India",
+    "image": "https://i.pinimg.com/736x/3f/c8/2f/3fc82fcaa0051b8443cb07e7cb9ebf86.jpg",
+    "caption": [
+      "#aestheticvibes",
+      "#pictureperfect",
+      "#beautifulmoments",
+      "#vibecheck"
+    ],
+    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
+    "username": "Laxmi",
+    "user_profile": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
   }
 ]

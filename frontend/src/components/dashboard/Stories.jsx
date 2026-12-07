@@ -1,19 +1,15 @@
 import React from 'react'
 
 const Stories = () => {
-    const stories = [
-  { name: "Your Story", image: "https://i.pravatar.cc/150?img=12", own: true },
-  { name: "Rahul", image: "https://i.pravatar.cc/150?img=11" },
-  { name: "Priya", image: "https://i.pravatar.cc/150?img=47" },
-  { name: "Arjun", image: "https://i.pravatar.cc/150?img=13" },
-  { name: "Sneha", image: "https://i.pravatar.cc/150?img=44" },
-  { name: "Karan", image: "https://i.pravatar.cc/150?img=15" },
-  { name: "Ananya", image: "https://i.pravatar.cc/150?img=45" },
-  { name: "Ananya", image: "https://i.pravatar.cc/150?img=45" },
-  { name: "Ananya", image: "https://i.pravatar.cc/150?img=45" },
-  { name: "Ananya", image: "https://i.pravatar.cc/150?img=45" },
-  { name: "Ananya", image: "https://i.pravatar.cc/150?img=45" },
-];
+  const stories = [
+    { name: "Your Story", image: "https://i.pravatar.cc/150?img=12", own: true },
+    { name: "Rahul", image: "https://i.pravatar.cc/150?img=11" },
+    { name: "Priya", image: "https://i.pravatar.cc/150?img=47" },
+    { name: "Arjun", image: "https://i.pravatar.cc/150?img=13" },
+    { name: "Sneha", image: "https://i.pravatar.cc/150?img=44" },
+    { name: "Karan", image: "https://i.pravatar.cc/150?img=15" },
+    { name: "Ananya", image: "https://i.pravatar.cc/150?img=45" }
+  ];
   return (
     <div className="bg-white rounded-2xl border border-slate-100
       p-5 mb-6 overflow-hidden">
@@ -28,14 +24,14 @@ const Stories = () => {
       <div className="flex gap-5 overflow-x-auto pb-2">
         {stories.map((story) => (
           <div key={story.name}
-            className="flex flex-col items-center gap-2 min-w-[65px] cursor-pointer">
+            className="flex flex-col items-center gap-2 min-w-16.25 cursor-pointer">
 
-            <div className={`w-[66px] h-[66px] rounded-full p-[3px]
+            <div className={`w-16.5 h-16.5 rounded-full p-0.75
               ${story.own
                 ? "bg-slate-200"
-                : "bg-gradient-to-tr from-purple-600 via-pink-500 to-orange-400"}`}>
+                : "bg-linear-to-tr from-purple-600 via-pink-500 to-orange-400"}`}>
 
-              <div className="bg-white rounded-full p-[3px] w-full h-full">
+              <div className="bg-white rounded-full p-0.75 w-full h-full">
                 <img
                   src={story.image}
                   alt={story.name}
@@ -44,7 +40,7 @@ const Stories = () => {
               </div>
             </div>
 
-            <span className="text-xs text-slate-600 truncate max-w-[70px]">
+            <span className="text-xs text-slate-600 truncate max-w-17.5">
               {story.name}
             </span>
           </div>

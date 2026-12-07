@@ -10,61 +10,18 @@ import axios from "axios"
 import { useEffect } from 'react'
 
 const Dashboard = () => {
- 
-//     const posts = [
-//   {
-//     id: 1,
-//     name: "Rahul Sharma",
-//     username: "rahul_travels",
-//     avatar: "https://i.pravatar.cc/150?img=11",
-//     location: "Goa, India",
-//     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900",
-//     likes: "2,450",
-//     time: "2 hours ago",
-//     caption: "Life is better when you're near the ocean. 🌊☀️",
-//     comments: "View all 128 comments",
-//   },
-//   {
-//     id: 2,
-//     name: "Priya Patel",
-//     username: "priya_creates",
-//     avatar: "https://i.pravatar.cc/150?img=47",
-//     location: "Bangalore, India",
-//     image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900",
-//     likes: "1,890",
-//     time: "4 hours ago",
-//     caption: "Finding beauty in the little things. 🌸✨",
-//     comments: "View all 86 comments",
-//   },
-//   {
-//     id: 3,
-//     name: "Arjun Kumar",
-//     username: "arjun_lifestyle",
-//     avatar: "https://i.pravatar.cc/150?img=13",
-//     location: "Manali, India",
-//     image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900",
-//     likes: "3,210",
-//     time: "6 hours ago",
-//     caption: "Mountains are calling and I must go! 🏔️❤️",
-//     comments: "View all 204 comments",
-//   },
-// ];
-
-
-
-
   return (
     <div className="min-h-screen bg-slate-50">
 
       {/* Desktop Sidebar */}
-      <Sidebar/>
+      <Sidebar />
 
       {/* Top Navbar */}
       <header className="lg:ml-64 bg-white border-b border-slate-100
         sticky top-0 z-20">
 
-        <div className="max-w-[1400px] mx-auto px-5 lg:px-8
-          h-[72px] flex items-center justify-between">
+        <div className="max-w-350 mx-auto px-5 lg:px-8
+          h-18 flex items-center justify-between">
 
           <Link to="/" className="lg:hidden text-2xl font-bold">
             Time<span className="text-pink-500">Pass</span>
@@ -83,15 +40,7 @@ const Dashboard = () => {
 
           <div className="flex items-center gap-3 ml-auto">
 
-            {/* <button className="flex items-center gap-2
-              bg-gradient-to-r from-purple-600 to-pink-500
-              text-white px-4 py-2.5 rounded-xl text-sm
-              font-semibold shadow-lg shadow-purple-500/20
-              hover:shadow-purple-500/30 transition">
 
-              <PlusSquare size={18} />
-              <span className="hidden sm:inline">Create Post</span>
-            </button> */}
 
             <button className="relative p-2 text-slate-600">
               <Heart size={22} />
@@ -108,7 +57,7 @@ const Dashboard = () => {
         </div>
       </header>
 
-      <Outlet/>
+      <Outlet />
 
       {/* Mobile Bottom Navigation */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30
