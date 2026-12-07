@@ -32,7 +32,7 @@ const register_controller = async(req, res) => {
       email,
       password:hashedPassword,
       gender,
-      profile_url: profile_url || "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
+      profile_url: profile_url || "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
     };
 
     const result = insertData(userpath, newUser);

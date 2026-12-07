@@ -5,19 +5,24 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 const CreatePost = () => {
-    const token = JSON.parse(localStorage.getItem("JWT_TOKEN"));
-    const navigate=useNavigate()
+  const token = JSON.parse(localStorage.getItem("JWT_TOKEN"));
+
+  // Get logged-in user details
+  const user = JSON.parse(localStorage.getItem("USER") || "null");
+
+  const navigate = useNavigate();
+
+  const defaultProfile =
+    "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg";
+
   const [formData, setFormData] = useState({
-    title: "Travel Memories",
-    location: "Goa, India",
-    image:
-      "https://cdn.pixabay.com/photo/2019/05/10/15/48/goa-4193784_1280.jpg",
-    caption: ["#Goa", "#Beach", "#friends", "#Exploring"],
+    title: "",
+    location: "",
+    image: "",
+    caption: "",
   });
 
-  const [captionInput, setCaptionInput] = useState(
-    "#Goa #Beach #friends #Exploring"
-  );
+  const [captionInput, setCaptionInput] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,25 +33,36 @@ const CreatePost = () => {
     }));
   };
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const postData = {
       ...formData,
-      caption: captionInput
-        .split(/\s+/)
-        .filter((tag) => tag.trim() !== ""),
+      caption: captionInput,
     };
 
-    console.log("Post Data:", postData);
-
     try {
-        const {data}= await axios.post("http://localhost:8090/posts/createpost",postData,{headers:{Authorization:`Bearer ${token}`}})
-        toast.success(data.message,{position:"top-center"})
-        navigate("/dashboard")
+      const { data } = await axios.post(
+        "http://localhost:8090/posts/createpost",
+        postData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      toast.success(data.message, {
+        position: "top-center",
+      });
+
+      navigate("/dashboard");
     } catch (error) {
-        console.log(error);
-        toast.error("Failed to post")
+      console.log(error);
+
+      toast.error(
+        error.response?.data?.message || "Failed to create post"
+      );
     }
   };
 
@@ -57,6 +73,7 @@ const CreatePost = () => {
 
         {/* Header */}
         <div className="border-b px-6 py-4 flex justify-between items-center">
+
           <h2 className="text-xl font-bold text-gray-800">
             Create New Post
           </h2>
@@ -64,6 +81,7 @@ const CreatePost = () => {
           <span className="text-pink-600 font-semibold text-sm">
             Instagram Style
           </span>
+
         </div>
 
         <div className="grid md:grid-cols-2">
@@ -103,6 +121,7 @@ const CreatePost = () => {
                   onChange={handleChange}
                   placeholder="Enter location"
                   className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-pink-400"
+                  required
                 />
               </div>
 
@@ -133,19 +152,20 @@ const CreatePost = () => {
                   rows="4"
                   value={captionInput}
                   onChange={(e) => setCaptionInput(e.target.value)}
-                  placeholder="Write hashtags..."
+                  placeholder="Write your caption and hashtags..."
                   className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-pink-400 resize-none"
+                  required
                 />
 
                 <p className="text-xs text-gray-400 mt-1">
-                  Separate hashtags using spaces.
+                  Write your caption and hashtags.
                 </p>
               </div>
 
               {/* Submit */}
               <button
                 type="submit"
-                className="w-full bg-linear-to-r from-purple-600 via-pink-500 to-orange-400 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition"
+                className="w-full bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition"
               >
                 Share Post
               </button>
@@ -161,27 +181,34 @@ const CreatePost = () => {
               {/* Preview Header */}
               <div className="flex items-center gap-3 p-4">
 
-                <div className="w-10 h-10 rounded-full bg-linear-to-tr from-yellow-400 via-pink-500 to-purple-600 p-0.5">
-                  <div className="w-full h-full bg-white rounded-full flex items-center justify-center font-bold text-sm">
-                    U
-                  </div>
-                </div>
+                <img
+                  src={user?.profile_url || defaultProfile}
+                  alt="User Profile"
+                  onError={(e) => {
+                    e.currentTarget.src = defaultProfile;
+                  }}
+                  className="w-10 h-10 rounded-full object-cover border"
+                />
 
                 <div>
                   <p className="font-semibold text-sm">
-                    your_username
+                    {user?.username || "Laxmi"}
                   </p>
 
                   <p className="text-xs text-gray-500">
-                    {formData.location || "Add location"}
+                    {formData.location || "BBSR"}
                   </p>
                 </div>
 
-                <span className="ml-auto text-xl">•••</span>
+                <span className="ml-auto text-xl">
+                  •••
+                </span>
+
               </div>
 
               {/* Post Image */}
               <div className="aspect-square bg-gray-200">
+
                 {formData.image ? (
                   <img
                     src={formData.image}
@@ -196,6 +223,7 @@ const CreatePost = () => {
                     Image preview
                   </div>
                 )}
+
               </div>
 
               {/* Post Details */}
@@ -214,7 +242,7 @@ const CreatePost = () => {
 
                 <p className="text-sm text-gray-600 leading-6">
                   {captionInput.split(/\s+/).map((tag, index) => (
-                    <span key={index} className="text-blue-600 mr-1">
+                    <span key={index} className="mr-1">
                       {tag}
                     </span>
                   ))}
@@ -229,7 +257,9 @@ const CreatePost = () => {
                 </p>
 
               </div>
+
             </div>
+
           </div>
 
         </div>

@@ -2,7 +2,7 @@ import React from 'react'
 
 const Stories = () => {
   const stories = [
-    { name: "Your Story", image: "https://i.pravatar.cc/150?img=12", own: true },
+    { name: "Your Story", image: "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg", own: true },
     { name: "Rahul", image: "https://i.pravatar.cc/150?img=11" },
     { name: "Priya", image: "https://i.pravatar.cc/150?img=47" },
     { name: "Arjun", image: "https://i.pravatar.cc/150?img=13" },

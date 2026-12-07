@@ -15,14 +15,14 @@ const RightSidebar = () => {
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
           <img
-            src="https://i.pravatar.cc/150?img=12"
+            src="https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
             alt="Your profile"
             className="w-12 h-12 rounded-full object-cover"
           />
 
           <div>
             <h3 className="text-sm font-bold text-slate-800">
-              Your Username
+              Laxmi
             </h3>
             <p className="text-xs text-slate-400">
               Welcome to TimePass

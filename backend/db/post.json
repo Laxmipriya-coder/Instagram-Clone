@@ -1,79 +1,5 @@
 [
   {
-    "id": "f220ed20-2657-4405-96d6-e85cb3de2354",
-    "title": "Travel Memories",
-    "location": "Goa, India",
-    "image": "https://cdn.pixabay.com/photo/2019/05/10/15/48/goa-4193784_1280.jpg",
-    "caption": [
-      "#Goa",
-      "#Beach",
-      "#friends",
-      "#Exploring"
-    ],
-    "userID": "cee607d3-f637-4dda-a761-4f2105e86fd4",
-    "username": "sundari",
-    "user_profile": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
-  },
-  {
-    "id": "abfd2522-2fbe-4322-a053-2f30ad6c123f",
-    "title": "Chicken Biriyani",
-    "location": "Bangalore, Karnataka",
-    "image": "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg",
-    "caption": [
-      "#biriyani",
-      "#foodiegirl",
-      "#goodfoodgoodmood",
-      "#yummy"
-    ],
-    "userID": "cee607d3-f637-4dda-a761-4f2105e86fd4",
-    "username": "sundari",
-    "user_profile": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
-  },
-  {
-    "id": "1197fc82-b6cd-4968-85cc-c45a58f8567e",
-    "title": "Comfort Food🥳🤩",
-    "location": "BBSR, Odisha",
-    "image": "https://i.redd.it/qbiixxuz878a1.png",
-    "caption": [
-      "#comfortfood",
-      "#chickencurry",
-      "#salad"
-    ],
-    "userID": "cee607d3-f637-4dda-a761-4f2105e86fd4",
-    "username": "sundari",
-    "user_profile": "https://cdn.pixabay.com/photo/2018/08/08/05/12/cat-3591348_1280.jpg"
-  },
-  {
-    "id": "505fdaf4-3099-4417-9b2a-5f753d143023",
-    "title": "Food Time",
-    "location": "BBSR, India",
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FlzM4GyGrZAno3VLbOSp376E8Cg0zYqCsnmKhVBkEA&s=10",
-    "caption": [
-      "#foodie",
-      "#lunch",
-      "#biriyani",
-      "#foodlove"
-    ],
-    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
-    "username": "Laxmi",
-    "user_profile": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
-  },
-  {
-    "id": "f3ebe496-42fa-45f8-b00c-6859429af0e7",
-    "title": "Travel Memories",
-    "location": "Goa, India",
-    "image": "https://cdn.pixabay.com/photo/2019/05/10/15/48/goa-4193784_1280.jpg",
-    "caption": [
-      "#Goa",
-      "#Beach",
-      "#friends",
-      "#Exploring"
-    ],
-    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
-    "username": "Laxmi",
-    "user_profile": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
-  },
-  {
     "id": "da048a16-461e-4921-95b5-4231e89793f8",
     "title": "Just a picture, but a whole feeling💗(❁´◡`❁)💗",
     "location": "Goa, India",
@@ -86,6 +12,54 @@
     ],
     "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
     "username": "Laxmi",
-    "user_profile": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
+    "user_profile": "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
+  },
+  {
+    "id": "f2a7445e-6152-4a4e-9806-d6f99457010a",
+    "title": "Little Moments, Beautiful Memories ✨🤍",
+    "location": "Goa, India",
+    "image": "https://i.pinimg.com/1200x/09/12/c2/0912c28376e47c8b821ff36513f4b038.jpg",
+    "caption": [
+      "#aestheticlove",
+      "#explorepage",
+      "#viralposts",
+      "#positivevibes"
+    ],
+    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
+    "username": "Laxmi",
+    "user_profile": "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
+  },
+  {
+    "id": "e13c83fc-4fdd-42e7-a12c-f139a8c5504e",
+    "title": "Cute Moments",
+    "location": "Pune",
+    "image": "https://i.pinimg.com/736x/59/4d/95/594d9525fa747629c0b7ac56af0513fe.jpg",
+    "caption": [
+      "#astheticvibes",
+      "#pinterstvibes"
+    ],
+    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
+    "username": "Laxmi",
+    "user_profile": "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
+  },
+  {
+    "id": "fa6826b9-29d9-41d3-8d1a-0d84b33c053d",
+    "title": "Cutie Radha Rani",
+    "location": "Bhubaneswar, Odisha",
+    "image": "https://i.pinimg.com/736x/81/46/8c/81468c8cfd3f24db872023531f67bc0e.jpg",
+    "caption": "Enjoying my beautiful day ❤️",
+    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
+    "username": "Laxmi",
+    "user_profile": "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
+  },
+  {
+    "id": "977d3375-5494-4825-9bb2-4f4ed104b2a9",
+    "title": "Lilies Life",
+    "location": "Bhubaneswar, Odisha",
+    "image": "https://i.pinimg.com/736x/d6/aa/7a/d6aa7a12ac1943b1e8e2ad785c2e2ed2.jpg",
+    "caption": "#lilies #loves #beauty",
+    "userID": "5afc2393-f9be-4748-b07b-fc57206a2c3e",
+    "username": "Laxmi",
+    "user_profile": "https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
   }
 ]
