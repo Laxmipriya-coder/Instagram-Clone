@@ -49,7 +49,7 @@ const Dashboard = () => {
             </button>
 
             <img
-              src="https://i.pravatar.cc/150?img=12"
+              src="https://i.pinimg.com/736x/16/08/31/1608316ba56b6899c13b19f18bcd85ce.jpg"
               alt="Profile"
               className="w-9 h-9 rounded-full object-cover cursor-pointer"
             />
