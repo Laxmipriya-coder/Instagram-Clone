@@ -53,10 +53,9 @@ const Sidebar = () => {
             className={({ isActive }) =>
               `w-full flex items-center gap-4 px-4 py-3.5
               rounded-xl text-sm font-medium transition
-              ${
-                isActive
-                  ? "bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-purple-600"
+              ${isActive
+                ? "bg-linear-to-r from-purple-100 to-pink-100 text-purple-700"
+                : "text-slate-600 hover:bg-slate-50 hover:text-purple-600"
               }`
             }
           >
