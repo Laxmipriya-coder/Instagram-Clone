@@ -1,8 +1,10 @@
 const express = require("express");
+const cors = require("cors")
 const { connectDB } = require("./config/db/db");
 const { USER_MODEL } = require("./models/user.model");
 const app = express();
 
+app.use(cors())
 app.use(express.json())
 // Connect DB
 connectDB();
@@ -58,7 +60,6 @@ app.put("/updateuser/:id", async (req, res) => {
 })
 
 // Delete User
-
 app.delete("/deleteuser/:id", async (req, res) => {
     try {
         const { id } = req.params;
@@ -84,6 +85,28 @@ app.delete("/deleteuser/:id", async (req, res) => {
     }
 });
 
+// Forgot password(patch request)
+app.patch("/forgot-password",async (req,res)=>{
+    try {
+        const {email,password} = req.body;
+        if(!email){
+            return res.status(404).json({message:"Email is required"})
+        }
+        const user = await USER_MODEL.findOne({email})
+        if(!user){
+            return res.status(404).json({message:"Email is not registered"})
+        }
+        if(!password){
+            return res.status(404).json({message:"Password is required"})
+        }
+        const newpassword = password
+        const result = await USER_MODEL.findByIdAndUpdate(user._id,{password:newpassword},{new:true})
+        console.log(result);
+        res.status(200).json({message:"Password updated Successfully",result})
+    } catch (error) {
+        
+    }
+})
 
 app.listen(8090, () => {
     console.log("Server is running");
