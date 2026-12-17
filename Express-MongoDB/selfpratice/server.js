@@ -2,6 +2,7 @@ const express = require("express");
 const { connectDatabase } = require("./config/db/db");
 const { USER_MODEL } = require("./models/user.model");
 const bcrypt = require("bcrypt");
+const  crypto = require("crypto")
 
 const app = express();
 app.use(express.json());
@@ -73,6 +74,13 @@ app.delete("/deleteuser/:id", async (req, res) => {
         return res.status(500).json({ message: "Internal server error" });
     }
 })
+
+
+// OTP Generation
+const generateOTP = () => {
+    return crypto.randomInt(100000, 1000000).toString();
+};
+console.log(generateOTP());
 
 app.listen(8090, () => {
     console.log("Server is running");

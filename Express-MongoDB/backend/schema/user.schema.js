@@ -5,17 +5,10 @@ const userSchema = new mongoose.Schema({
     age:Number,
     email:String,
     password:String,
+    passwordResetOtpHash: String,
+    passwordResetOtpExpiresAt: Date,
     gender:String,
-    role: { type: String, enum: ["user", "admin"], default: "user" },
-    otpHash: {
-        type: String,
-        default: null
-    },
-
-    otpExpiresAt: {
-        type: Date,
-        default: null
-    }
+    role: { type: String, enum: ["user", "admin"], default: "user" }
 });
 
 module.exports = {userSchema}

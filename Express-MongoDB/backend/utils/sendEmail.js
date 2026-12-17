@@ -4,7 +4,7 @@ const transporter = require("../email/email");
 const sendEmail = async (to, subject, html) => {
     try {
         const mailOptions = {
-            form: process.env.EMAIL_USER,
+            from: process.env.EMAIL_USER,
             to: to,
             subject: subject,
             html: html
@@ -16,7 +16,7 @@ const sendEmail = async (to, subject, html) => {
             messageId: info.messageId
         }
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }
 
