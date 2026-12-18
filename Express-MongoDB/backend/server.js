@@ -304,7 +304,7 @@ app.post("/send-otp", async (req, res) => {
     </div>`
     const info = await sendEmail(email, "Your otp Verification code", html)
     console.log(info.messageId);
-    res.status(200).json({ message: `OTP is send to registered email ${hashedEmail}`,otp })
+    res.status(200).json({ message: `OTP is send to registered email ${hashedEmail}`, otp })
 })
 
 
@@ -368,6 +368,10 @@ app.post("/verify-otp", async (req, res) => {
     }
 });
 
+
+app.use((err, req, res, next) => {
+    res.status(500).json({message:"Internal Server error from global error handler"})
+})
 
 // Start Server
 const port = process.env.PORT || 8000;
