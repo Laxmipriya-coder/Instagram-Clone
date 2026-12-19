@@ -1,11 +1,10 @@
 const JWT = require("jsonwebtoken");
-const JWT_SECRET = "nv854y854y0m5nhym8n0hyn0yh5ny08hyn";
 
 const authentication = (req, res, next) => {
   try {
     const token = req.headers.authorization?.split(" ")[1];
     if(!token) return res.status(404).json({message:"NO Token Provided"})
-    JWT.verify(token, JWT_SECRET, (err, decoded) => {
+    JWT.verify(token, process.env.JWT_SECRET, (err, decoded) => {
       if (err) {
         if (err.name === "TokenExpiredError")
           return res
@@ -16,6 +15,7 @@ const authentication = (req, res, next) => {
             .status(401)
             .json({ message: "Malware token", status: false });
       }
+      if (err || !decoded) return res.status(401).json({ message: "Invalid token", status: false });
       req.userID=decoded.userid
       next()
     });
