@@ -1,10 +1,15 @@
+
 const mongoose = require("mongoose");
 
 const postSchema = new mongoose.Schema({
-    title:String,
-    location:String, 
-    image:String, 
-    caption:String 
-}, { timestamps: true })
+    id: {type: String},
+    title: {type: String},
+    location: {type: String},
+    image: {type: String},
+    caption: {type: String},
+    userID: {type: String},
+    username: {type: String},
+    user_profile: {type: String}
+}, { timestamps: true });
 
-module.exports = {postSchema}
+module.exports = { postSchema };
