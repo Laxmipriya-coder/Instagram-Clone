@@ -10,6 +10,7 @@ const cookieParser = require('cookie-parser');
 const sendEmail = require("./utils/sendEmail");
 const crypto = require("crypto");
 const OTP_MODEL = require("./models/otp.model");
+const uploadImage = require("./utils/uploadimage");
 
 const app = express();
 app.use(cookieParser());
@@ -368,7 +369,30 @@ app.post("/verify-otp", async (req, res) => {
     }
 });
 
+// upload the file in cloudinary
+app.post("/upload/profile",authentication,uploadImage.single("profilePicture"),async(req,res,next)=>{
+    try {
+        if(!req.file){
+            return res.status(400).json({message:"Profile picture is required"})
+        }
+        const image = await uploadImage(req.file);
 
+        console.log(image);
+
+        const currentUser = await USER_MODEL.findById(req.userID)
+        if(!currentUser){
+            return res.status(404).json({message:"User not found"})
+        }
+
+        const result = await USER_MODEL.findByIdAndUpdate(req.userID,{profilePicture:image.url})
+
+        res.status(200).json({message:"Profile Picture Upload Successfully"})
+    } catch (error) {
+        next(error)
+    }
+})
+
+// Global Error Handlers
 app.use((err, req, res, next) => {
     res.status(500).json({message:"Internal Server error from global error handler"})
 })

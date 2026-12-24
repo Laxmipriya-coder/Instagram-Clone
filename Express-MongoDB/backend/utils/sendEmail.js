@@ -1,6 +1,5 @@
 const transporter = require("../email/email");
 
-
 const sendEmail = async (to, subject, html) => {
     try {
         const mailOptions = {
